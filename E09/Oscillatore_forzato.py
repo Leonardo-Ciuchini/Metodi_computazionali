@@ -13,8 +13,8 @@ def sinusoidale(t, omegaf):
 def doppia_sinusoide(t, omegaf):
     return 2 * np.sin(omegaf * t) + np.sin(2 * omegaf * t)
 
-
-
+def esponenziale(t, omegaf, tau):
+    return 2 * ((t/tau) **2) * np.exp(-t/tau)
 
 # Parametri
 x0 = 0
@@ -25,6 +25,7 @@ c = 0.5   # Ns/m
 omegaf = 3.0
 gamma = c / (2 * m)
 omega0 = np.sqrt(k / m)
+tauu = 1
 
 yinit = (x0, y0)
 
@@ -34,6 +35,7 @@ time_vec = np.linspace(0, 10, 500)
 yarr = integrate.odeint(funzione, yinit, time_vec, args=(gamma, omega0, m, sinusoidale, omegaf))
 yf = sinusoidale(time_vec, omegaf)
 yff = doppia_sinusoide(time_vec, omegaf)
+yfff = esponenziale(time_vec, omegaf, tauu)
 
 
 # Grafico sinusoidale
@@ -84,26 +86,26 @@ ax2.legend(fontsize=11)
 ax2.grid(True)
 plt.tight_layout()
 
-# Grafico doppia sinusoidale
+# Grafico Forze
 fig3, ax3 = plt.subplots(3, 1, figsize=(9, 8), sharex=True)
 
-ax3[0].plot(time_vec, yarr[:, 0], color='tab:blue', label='Posizione x(t)')
+ax3[0].plot(time_vec, yf, color='tab:blue', label='Posizione x(t)')
 ax3[0].set_ylabel('x [m]')
 ax3[0].legend(loc='upper right', fontsize=11)
 ax3[0].grid(True)
 
-ax3[1].plot(time_vec, yarr[:, 1], color='tab:orange', label='Velocità v(t)')
+ax3[1].plot(time_vec, yff, color='tab:orange', label='Velocità v(t)')
 ax3[1].set_ylabel('v [m/s]')
 ax3[1].legend(loc='upper right', fontsize=11)
 ax3[1].grid(True)
 
-ax3[2].plot(time_vec, yff, color='tab:green', label='Forzante F(t)')
+ax3[2].plot(time_vec, yfff, color='tab:green', label='Forzante F(t)')
 ax3[2].set_ylabel('F [N]')
 ax3[2].set_xlabel('Tempo [s]')
 ax3[2].legend(loc='upper right', fontsize=11)
 ax3[2].grid(True)
 
-fig1.suptitle(rf'Funzione doppia sinusoide ($\omega_f = {omegaf}$ rad/s)', fontsize=13)
+fig1.suptitle(rf'Forze di diverse funzioni($\omega_f = {omegaf}$ rad/s)', fontsize=13)
 plt.tight_layout()
 
 plt.show()
