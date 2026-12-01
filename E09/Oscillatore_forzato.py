@@ -10,6 +10,12 @@ def funzione(r, t, gamma, omega0, m, f, omegaf):
 def sinusoidale(t, omegaf):
     return 2 * np.sin(omegaf * t)
 
+def doppia_sinusoide(t, omegaf):
+    return 2 * np.sin(omegaf * t) + np.sin(2 * omegaf * t)
+
+
+
+
 # Parametri
 x0 = 0
 y0 = 0
@@ -22,13 +28,15 @@ omega0 = np.sqrt(k / m)
 
 yinit = (x0, y0)
 
-# ==============================================================================
-# PARTE 1: Simulazione nel tempo per omegaf = 3.0 rad/s (3 grafici separati)
-# ==============================================================================
+
 time_vec = np.linspace(0, 10, 500)
+
 yarr = integrate.odeint(funzione, yinit, time_vec, args=(gamma, omega0, m, sinusoidale, omegaf))
 yf = sinusoidale(time_vec, omegaf)
+yff = doppia_sinusoide(time_vec, omegaf)
 
+
+# Grafico sinusoidale
 fig1, ax1 = plt.subplots(3, 1, figsize=(9, 8), sharex=True)
 
 ax1[0].plot(time_vec, yarr[:, 0], color='tab:blue', label='Posizione x(t)')
@@ -47,12 +55,11 @@ ax1[2].set_xlabel('Tempo [s]')
 ax1[2].legend(loc='upper right', fontsize=11)
 ax1[2].grid(True)
 
-fig1.suptitle(rf'Risposta temporale del sistema ($\omega_f = {omegaf}$ rad/s)', fontsize=13)
+fig1.suptitle(rf'Funzione sinusoidale ($\omega_f = {omegaf}$ rad/s)', fontsize=13)
 plt.tight_layout()
 
-# ==============================================================================
-# PARTE 2: Ampiezza massima a regime al variare di omegaf (Curva di risonanza)
-# ==============================================================================
+
+# Ampiezza sinusoidale
 omegas = np.linspace(0.1, 6.0, 100)
 time_regime = np.linspace(0, 30, 1500)  # Tempo lungo per esaurire il transitorio
 ampiezze_max = []
@@ -75,6 +82,28 @@ ax2.set_xlabel(r'$\omega_f$ [rad/s]')
 ax2.set_ylabel('Ampiezza massima $A$ [m]')
 ax2.legend(fontsize=11)
 ax2.grid(True)
+plt.tight_layout()
+
+# Grafico doppia sinusoidale
+fig3, ax3 = plt.subplots(3, 1, figsize=(9, 8), sharex=True)
+
+ax3[0].plot(time_vec, yarr[:, 0], color='tab:blue', label='Posizione x(t)')
+ax3[0].set_ylabel('x [m]')
+ax3[0].legend(loc='upper right', fontsize=11)
+ax3[0].grid(True)
+
+ax3[1].plot(time_vec, yarr[:, 1], color='tab:orange', label='Velocità v(t)')
+ax3[1].set_ylabel('v [m/s]')
+ax3[1].legend(loc='upper right', fontsize=11)
+ax3[1].grid(True)
+
+ax3[2].plot(time_vec, yff, color='tab:green', label='Forzante F(t)')
+ax3[2].set_ylabel('F [N]')
+ax3[2].set_xlabel('Tempo [s]')
+ax3[2].legend(loc='upper right', fontsize=11)
+ax3[2].grid(True)
+
+fig1.suptitle(rf'Funzione doppia sinusoide ($\omega_f = {omegaf}$ rad/s)', fontsize=13)
 plt.tight_layout()
 
 plt.show()
