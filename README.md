@@ -1,2 +1,2 @@
 # Metodi_computazionali
-Corso computer
+Raccolta di esercizi svolti durante il corso di MCF
